@@ -1,5 +1,5 @@
 networks:
-  ${NETWORK_NAME}:
+  vps:
     external: true
 
 services:
@@ -33,4 +33,4 @@ services:
           cpus: ${CPU_SIZE}
           memory: ${RAM_SIZE}
     networks:
-      - ${NETWORK_NAME}
+      - vps
