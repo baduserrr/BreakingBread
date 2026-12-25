@@ -1,3 +1,7 @@
+networks:
+  ${NETWORK_NAME}:
+    external: true
+
 services:
   app:
     image: ${IMAGE:?Set IMAGE to ghcr.io/your-name/splitbill:latest}
@@ -29,7 +33,3 @@ services:
           memory: ${RAM_SIZE}
     networks:
       - ${NETWORK_NAME}
-
-networks:
-  ${NETWORK_NAME}:
-    external: true
