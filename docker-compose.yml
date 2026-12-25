@@ -4,6 +4,7 @@ networks:
 
 services:
   app:
+    build: .
     image: ${IMAGE:?Set IMAGE to ghcr.io/your-name/splitbill:latest}
     container_name: breakingbread
     restart: unless-stopped
