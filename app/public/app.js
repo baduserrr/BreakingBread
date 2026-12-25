@@ -80,7 +80,7 @@ function settle() {
 }
 
 let editing = null;
-function formMode() { $("ib").textContent = editing ? "Save item" : "Add item"; $("ec").hidden = !editing }
+function formMode() { $("ib").textContent = editing ? "Save item" : "+ Item"; $("ec").hidden = !editing }
 function stopEdit() { editing = null; $("if").reset(); formMode() }
 // new shop named with the first free number
 function shop() { const b = newBill(s.next++); let k = 1; while (s.bills.some(x => x.name === "Shop " + k)) k++; b.name = "Shop " + k; return b }

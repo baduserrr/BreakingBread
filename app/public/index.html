@@ -59,53 +59,71 @@
           <div id="items"></div>
           <div class="counter">
             <h2 class="mt">Charges and discounts</h2>
-            <label>Service<span class="row">
-              <input id="svc" inputmode="decimal">
-                <select id="svcM" aria-label="Service type">
-                  <option value="pct">%</option>
-                  <option value="amt">Total</option>
-                </select>
-              </span>
-            </label>
-            <p class="hint" id="svcH"></p>
-            <label>Tax<span class="row">
-              <input id="tax" inputmode="decimal">
-                <select id="taxM" aria-label="Tax type">
-                  <option value="pct">%</option>
-                  <option value="amt">Total</option>
-                </select>
-              </span>
-            </label>
-            <p class="hint" id="taxH"></p>
-            <label>Delivery + admin<input id="fee" inputmode="decimal"></label>
-            <p class="hint" id="feeH"></p>
-            <label>Discount<span class="row">
-              <input id="disc" inputmode="decimal">
-                <select id="discM" aria-label="Discount type">
-                  <option value="pct">%</option>
-                  <option value="amt">Total</option>
-                </select>
-              </span>
-            </label>
-            <p class="hint" id="discH"></p>
-            <label>Flat discount<input id="flat" inputmode="decimal"></label>
-            <p class="hint" id="flatH"></p>
-            <label>Rounded total paid<input id="paid" inputmode="decimal" placeholder="Only if rounded"></label>
-            <p class="hint" id="paidH"></p>
+              <div class="cols">
+                <div class="col">
+                  <label>Service<span class="row">
+                    <input id="svc" inputmode="decimal">
+                      <select id="svcM" aria-label="Service type">
+                        <option value="pct">%</option>
+                        <option value="amt">Total</option>
+                      </select>
+                    </span>
+                  </label>
+                  <p class="hint" id="svcH"></p>
+                </div>
+                <div class="col">
+                  <label>Tax<span class="row">
+                    <input id="tax" inputmode="decimal">
+                      <select id="taxM" aria-label="Tax type">
+                        <option value="pct">%</option>
+                        <option value="amt">Total</option>
+                      </select>
+                    </span>
+                  </label>
+                  <p class="hint" id="taxH"></p>
+                </div>
+              </div>
+            <div class="cols">
+              <div class="col">
+                <label>Discount<span class="row">
+                  <input id="disc" inputmode="decimal">
+                    <select id="discM" aria-label="Discount type">
+                      <option value="pct">%</option>
+                      <option value="amt">Total</option>
+                    </select>
+                  </span>
+                </label>
+                <p class="hint" id="discH"></p>
+              </div>
+              <div class="col">
+                <label>Flat discount<input id="flat" inputmode="decimal"></label>
+                <p class="hint" id="flatH"></p>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="col">
+                <label>Other Fees<input id="fee" inputmode="decimal"></label>
+                <p class="hint" id="feeH"></p>
+              </div>
+              <div class="col">
+                <label>Rounded Total<input id="paid" inputmode="decimal" placeholder="Only if rounded"></label>
+                <p class="hint" id="paidH"></p>
+              </div>
+            </div>
             <div id="bsum"></div>
           </div>
         </section>
       </div>
       <div class="col">
         <section aria-live="polite">
-          <h2>Settle up</h2>
+          <h2>Reconciliation</h2>
           <div class="chips mt">
-            <button id="m1">Fewest transfers</button>
-            <button id="m2">Person to person</button>
+            <button id="m1">Consolidated</button>
+            <button id="m2">Overbooking</button>
           </div>
           <div id="out"></div>
           <div class="row mt">
-            <button class="go" id="copy">Copy summary</button>
+            <button class="go" id="copy">Get Summary</button>
           </div>
           <p id="msg"></p>
         </section>

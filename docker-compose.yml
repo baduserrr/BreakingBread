@@ -1,6 +1,7 @@
 services:
   app:
     image: ${IMAGE:?Set IMAGE to ghcr.io/your-name/splitbill:latest}
+    container_name: breakingbread
     restart: unless-stopped
     environment:
       LOG_LEVEL: ${LOG_LEVEL:-info}
@@ -21,3 +22,14 @@ services:
       - "${PORT:-3000}:3000"
     volumes:
       - ${APP_DIR:-/opt/splitbill}/data:/data
+    deploy:
+      resources:
+        limits:
+          cpus: ${CPU_SIZE}
+          memory: ${RAM_SIZE}
+    networks:
+      - ${NETWORK_NAME}
+
+networks:
+  - ${NETWORK_NAME}:
+    external: true
