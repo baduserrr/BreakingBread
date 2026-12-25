@@ -1,6 +1,8 @@
+// Disclaimer this is created with an AI Slop Claude, thank you.
+
 const newBill = n => ({ id: n, name: "Shop " + n, payer: null, svc: 0, tax: 0, disc: 0, fee: 0, flat: 0, paid: 0, items: [] });
 const blank = () => ({ people: [], bills: [newBill(1)], cur: "IDR", sel: 1, mode: "min", next: 2 });
-let s = blank(), remote = false, readOnly = false, gid = "", timer, summary = "", armed = "";
+let s = blank(), remote = false, gid = "", timer, summary = "";
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e };
 // currencies without cents
@@ -94,7 +96,7 @@ function render() {
     $("pmsg").textContent = ""; render();
   }, "", "Remove " + p.name)));
   $("tabs").replaceChildren(...s.bills.map(x => {
-    const g = el("span", null, "tab"), t = btn(x.name || "Shop", () => { s.sel = x.id; render() }); t.dataset.view = 1; t.setAttribute("aria-pressed", x.id === b.id);
+    const g = el("span", null, "tab"), t = btn(x.name || "Shop", () => { s.sel = x.id; render() }); t.setAttribute("aria-pressed", x.id === b.id);
     g.append(t);
     // a single empty shop has nothing to delete
     if (s.bills.length > 1 || x.items.length) g.append(btn("×", () => {
@@ -129,7 +131,7 @@ function update() {
   $("bsum").replaceChildren(line("Items", money(c.sub)), line("Shop total", fmt(c.total), "total"));
   c.rows.filter(r => r.in).forEach(r => {
     const d = el("details"), t = el("summary"); t.append(name(r.id) + ": " + fmt(r.n)); d.append(t);
-    [["Items", r.items], ["Service", r.svc], ["Tax", r.tax], ["Delivery + admin", r.fee], ["Discount", -r.disc], ["Flat discount", -r.flat], ["Rounding", r.round]].forEach(([l, v]) => d.append(line(l, money(v))));
+    [["Items", r.items], ["Service", r.svc], ["Tax", r.tax], ["Other Fees", r.fee], ["Discount", -r.disc], ["Flat discount", -r.flat], ["Rounding", r.round]].forEach(([l, v]) => d.append(line(l, money(v))));
     $("bsum").append(d);
   });
   if (c.rows.some(r => r.n < 0)) $("bsum").append(el("p", "A discount is bigger than someone’s share. Check the amounts."));
@@ -139,17 +141,10 @@ function update() {
   s.bills.filter(x => x.items.length && name(x.payer) != null).forEach(x => { const t = x.name + ", paid by " + name(x.payer); out.append(line(t, fmt(calc(x).total))); text.push(t + ": " + fmt(calc(x).total)) });
   res.forEach(([f, t, n]) => { const w = name(f) + " pays " + name(t); out.append(line(w, fmt(n), "total")); text.push(w + ": " + fmt(n)) });
   if (!res.length) out.append(el("p", "Nothing to settle yet."));
-  summary = text.join("\n"); lock(); save();
+  summary = text.join("\n"); save();
 }
 
-// view-only visitors can switch shops and copy, nothing else
-function lock() {
-  document.querySelectorAll(".col section:not(#acct) :is(input,select,button)").forEach(e => {
-    e.disabled = readOnly && !e.dataset.view && !["copy", "m1", "m2"].includes(e.id)
-  });
-}
 function save() {
-  if (readOnly) return;
   if (!remote) { try { localStorage.setItem("bill", JSON.stringify(s)) } catch (e) { } return }
   clearTimeout(timer); $("status").textContent = "Saving…";
   const id = gid, data = JSON.stringify(s);
@@ -164,7 +159,6 @@ function local() {
   try {
     const d = JSON.parse(localStorage.getItem("bill"));
     if (d?.bills) return d;
-    if (d?.people) { const o = blank(); o.people = d.people; o.cur = d.cur; o.next = d.next + 1; Object.assign(o.bills[0], { id: d.next, payer: d.payer, svc: d.svc, tax: d.tax, items: d.items }); o.sel = d.next; return o }
   } catch (e) { }
   return blank();
 }
@@ -180,7 +174,7 @@ async function start() {
   if (!me) { s = local(); $("status").textContent = "Saved in this browser only (no server, so no login)."; return render() }
   remote = true; try {
     const user = me.user;
-    if (!user) { document.body.classList.add("gate"); $("lf").hidden = false; return }
+    if (!user) { document.body.classList.add("gate"); $("acct").hidden = false; $("lf").hidden = false; return }
     const list = (await api("groups")).json;
     $("me").hidden = false; $("userbar").hidden = false; $("logout").hidden = false; $("who").textContent = "Signed in as " + user;
     // a link to someone else's bill just opens your own
@@ -193,7 +187,7 @@ async function start() {
     $("pwbox").hidden = !me.local || me.admin;
     if (me.admin) { $("users").hidden = false; await users() }
     history.replaceState(null, "", "#" + id); render();
-  } catch (e) { readOnly = true; document.body.classList.add("gate"); $("amsg").textContent = "The server couldn’t load your data. Check the database, then reload." }
+  } catch (e) { document.body.classList.add("gate"); $("acct").hidden = false; $("amsg").textContent = "The server couldn’t load your data. Check the database, then reload." }
 }
 let names = [];
 async function users() {
@@ -224,7 +218,7 @@ $("cf").onsubmit = async e => {
   if (r.ok) return location.reload(); $("dmsg").textContent = r.json?.error || "Couldn’t change it."
 };
 $("rn").onclick = async () => {
-  if (readOnly) return; const v = await ask("Name this bill", "Save", s.title || ""); if (v === null) return;
+  const v = await ask("Name this bill", "Save", s.title || ""); if (v === null) return;
   s.title = v.trim().slice(0, 40); const o = $("mine").selectedOptions[0];
   if (o) o.textContent = o.dataset.date + " · " + (s.title || s.bills.map(b => b.name).join(", ").slice(0, 40)); update()
 };
@@ -238,7 +232,7 @@ $("lf").onsubmit = async e => {
 };
 $("logout").onclick = async () => { await api("logout", "POST"); history.replaceState(null, "", location.pathname); location.reload() };
 $("mine").onchange = e => { location.hash = e.target.value };
-$("dg").onclick = async e => { if (readOnly || !await ask("Delete this bill? This can’t be undone.", "Delete")) return; clearTimeout(timer); await api("groups/" + gid, "DELETE"); history.replaceState(null, "", location.pathname); location.reload() };
+$("dg").onclick = async () => { if (!await ask("Delete this bill? This can’t be undone.", "Delete")) return; clearTimeout(timer); await api("groups/" + gid, "DELETE"); history.replaceState(null, "", location.pathname); location.reload() };
 $("pf").onsubmit = e => { e.preventDefault(); const n = $("pn").value.trim(); if (!n) return; const id = s.next++; s.people.push({ id, name: n }); e.target.reset(); render() };
 $("if").onsubmit = e => {
   e.preventDefault(); const n = $("in").value.trim(), price = parse($("ip").value);

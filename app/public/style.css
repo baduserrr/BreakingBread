@@ -46,7 +46,6 @@ main {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-width: 99vh;
   margin: auto;
   padding: 2vh;
 }
@@ -130,7 +129,7 @@ section {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   background: var(--bg);
-  padding: 5pt 5pt 8pt 5pt;;
+  padding: 5pt 5pt 8pt 5pt;
 }
 
 h1 {
@@ -190,9 +189,15 @@ button:active:not(:disabled) {
   box-shadow: 2px 2px var(--edge);
 }
 
-.dd > button:active:not(:disabled), .dd-row {
-  transform: translateY(0px);
-  box-shadow: 4px 4px var(--edge);
+/* dropdown box and options stay still when pressed */
+.dd > button:active:not(:disabled) {
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
+.dd .dd-row:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
 }
 
 button:disabled, input:disabled, select:disabled {
@@ -233,11 +238,6 @@ button:disabled, input:disabled, select:disabled {
   color: var(--bg);
 }
 
-.x[aria-label^="✎"]:hover {
-  background: var(--hover);
-  color: var(--bg);
-}
-
 #dg, .tab button+button, .x[aria-label^="Remove"], .user>button:nth-of-type(2), #ec {
   background: var(--red);
   color: var(--hover);
@@ -262,7 +262,6 @@ input {
 }
 
 input:focus-visible {
-  outline-offset: none;
   border: 1px solid var(--blue-dark);
   border-radius: var(--radius);
   box-shadow: 4px 4px var(--blue);
@@ -618,6 +617,7 @@ dialog .row {
   transform: none;
   letter-spacing: 0;
   font-size: var(--f-med);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .dd .dd-row+.dd-row {

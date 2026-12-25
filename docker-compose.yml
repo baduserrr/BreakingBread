@@ -1,11 +1,12 @@
 networks:
-  vps:
+  breakingbread_network:
+    name: ${INTERNAL_NETWORK:-breakingbread_network}
     external: true
 
 services:
   app:
     build: .
-    image: ${IMAGE:?Set IMAGE to ghcr.io/your-name/splitbill:latest}
+    image: ${IMAGE:-breakingbread:latest}
     container_name: breakingbread
     restart: unless-stopped
     environment:
@@ -30,7 +31,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: ${CPU_SIZE}
-          memory: ${RAM_SIZE}
+          cpus: ${CPU_SIZE:-1}
+          memory: ${RAM_SIZE:-512m}
     networks:
-      - vps
+      - breakingbread_network

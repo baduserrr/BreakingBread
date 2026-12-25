@@ -1,6 +1,6 @@
 # Split Bill
 
-Self-hosted bill splitting for groups.
+Self-hosted bill splitting for groups, created using claude.
 
 - Several shops per bill, each with its own payer
 - Service, tax, delivery and admin fees, discounts and rounding
@@ -10,22 +10,12 @@ Self-hosted bill splitting for groups.
 
 ## Install
 
-GitHub builds the image on every push to `main` (see the Actions tab).
-Your server only needs `docker-compose.yml`.
+Portainer: Stacks, Add stack, Repository. Enter your Gitea repository URL (and
+a token if it is private), compose path `docker-compose.yml`, then add the
+variables from `example.env` and deploy. Portainer builds the image itself.
 
-**Private repo, once:** create a GitHub token (Settings, Developer settings,
-Personal access tokens, classic) with only `read:packages`. In Portainer:
-Registries, Add registry, Custom, URL `ghcr.io`, your GitHub name, the token.
-Command line: `docker login ghcr.io -u YOUR_NAME`.
-
-**Portainer:** Stacks, Add stack, name it `splitbill`, paste
-`docker-compose.yml`, add the variables from `example.env`, deploy.
-
-**Command line:** put `docker-compose.yml` and `.env` (from `example.env`) in a
-folder, then `docker compose up -d`.
-
-Set `IMAGE` (lowercase), and change `ADMIN_PASSWORD`
-(10+ characters, avoid `$`).
+The compose file expects an existing Docker network named `vps`.
+To update, push your changes and redeploy the stack so it rebuilds.
 
 ## Variables
 
@@ -34,7 +24,7 @@ for testing over plain HTTP. The port is open on all interfaces (bypasses UFW).
 
 ## Hashed admin password
 
-Run `docker run --rm -it splitbill:test node hash.js` (use your image name),
+Run `docker run --rm -it breakingbread:latest node hash.js` (use your image name),
 type the password, and set the output as `ADMIN_PASSWORD_HASH`.
 Then remove `ADMIN_PASSWORD`.
 
@@ -77,9 +67,6 @@ Caddy: `handle /splitbill/* { reverse_proxy 127.0.0.1:3000 }`, or just
 
 All data is one file, `APP_DIR/data/splitbill.db` (default `/opt/splitbill`).
 Stop the stack, copy the `data` folder, start it again.
-
-To update: push to `main`, wait for the Action to finish, then redeploy the
-stack with "Re-pull image" turned on.
 
 ## License
 
