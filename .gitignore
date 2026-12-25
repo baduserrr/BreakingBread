@@ -1,0 +1,8 @@
+# secrets and data: never commit these
+.env
+*.env
+!example.env
+db/
+app/node_modules/
+*.sql
+!app/schema.sql

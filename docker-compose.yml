@@ -1,0 +1,23 @@
+services:
+  app:
+    image: ${IMAGE:?Set IMAGE to ghcr.io/your-name/splitbill:latest}
+    restart: unless-stopped
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: ${TZ:-Asia/Jakarta}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      BASE_PATH: ${BASE_PATH:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      LDAP_URL: ${LDAP_URL:-}
+      LDAP_BASE_DN: ${LDAP_BASE_DN:-}
+      LDAP_BIND_DN: ${LDAP_BIND_DN:-}
+      LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD:-}
+      LDAP_GROUP: ${LDAP_GROUP-splitbill}
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ${APP_DIR:-/opt/splitbill}/data:/data

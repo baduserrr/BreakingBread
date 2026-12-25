@@ -1,0 +1,5 @@
+{
+  "name": "splitbill",
+  "private": true,
+  "dependencies": { "express": "^5.1.0", "ldapts": "^7.0.0" }
+}
