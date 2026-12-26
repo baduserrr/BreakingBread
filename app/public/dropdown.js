@@ -24,10 +24,10 @@
       box.classList.toggle("open", on);
       head.setAttribute("aria-expanded", on);
     };
-    // "2026-12-24 · Bali trip" becomes a bold name with the date under it
+    // "Bali trip · 2026-12-24" becomes a bold name with the date under it
     const parts = (text) => {
-      const m = /^(\d{4}-\d\d-\d\d) · (.*)$/.exec(text);
-      return m ? [m[2], m[1]] : [text];
+      const m = /^(.*) · (\d{4}-\d\d-\d\d)$/.exec(text);
+      return m ? [m[1], m[2]] : [text];
     };
     const draw = () => {
       const current = select.selectedOptions[0];

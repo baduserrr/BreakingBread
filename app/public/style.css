@@ -22,7 +22,7 @@
   --f-hint: 0.7rem;
   --f-small: 0.5rem;
   --header-h: 40px; /* height of the header buttons */
-  --bill-w: 280px;  /* widest the bill name box gets */
+  --bill-w: 440px;  /* widest the bill name box gets */
 }
 
 /* ===== page layout ===== */
@@ -149,7 +149,7 @@ h2 {
 }
 
 section > h2:first-of-type {
-  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
 }
 
 /* ===== controls ===== */
@@ -207,7 +207,7 @@ button:disabled, input:disabled, select:disabled {
 
 .go, #rn, button[aria-pressed="true"] {
   background: var(--soft);
-  color: var(--bg)
+  color: var(--bg);
 }
 
 .x[aria-label^="✎"] {
@@ -317,15 +317,15 @@ section[aria-live="polite"] .chips.mt {
 }
 
 .tab {
-  display: inline-flex
+  display: inline-flex;
 }
 
 .tab button:first-child {
-  border-radius: var(--radius) 0 0 var(--radius)
+  border-radius: var(--radius) 0 0 var(--radius);
 }
 
 .tab button:only-child {
-  border-radius: var(--radius)
+  border-radius: var(--radius);
 }
 
 .tab button+button {
@@ -334,7 +334,7 @@ section[aria-live="polite"] .chips.mt {
 }
 
 #tabs {
-  margin: 0 0 14px
+  margin: 0 0 14px;
 }
 
 .item {
@@ -387,7 +387,7 @@ section[aria-live="polite"] .chips.mt {
 
 p {
   color: var(--soft);
-  margin-top: 10px
+  margin-top: 10px;
 }
 
 .hint {
@@ -399,12 +399,12 @@ p {
 .total {
   font-size: var(--f-normal);
   font-weight: bold;
-  margin: 6px 0
+  margin: 6px 0;
 }
 
 details {
   border-top: 1px solid var(--edge);
-  padding: 6px 0
+  padding: 6px 0;
 }
 
 summary {
@@ -420,19 +420,7 @@ details .line > span {
 }
 
 details form {
-  margin-bottom: 10px
-}
-
-.user {
-  padding: 8px 0;
-  border-top: 1px solid var(--edge);
-  gap: 10px
-}
-
-.user span {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere
+  margin-bottom: 10px;
 }
 
 .payee {
@@ -476,7 +464,7 @@ details form {
 }
 
 #status:empty, #amsg:empty, #dmsg:empty, #msg:empty, #pmsg:empty {
-  display: none
+  display: none;
 }
 
 /* ===== popups ===== */
@@ -489,47 +477,142 @@ dialog {
   box-shadow: var(--shadow);
   padding: 16px;
   width: min(92vw, 420px);
-  max-height: 90vh
+  max-height: 90vh;
+  overflow: visible; /* open dropdowns float over the frame */
 }
 
 dialog::backdrop {
-  background: #0009
+  background: #0009;
 }
 
 dialog h2 {
-  margin: -16px -16px 14px
+  margin: -16px -16px 14px;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
 }
 
-dialog input {
-  width: 100%;
-  margin-bottom: 10px
+dialog label {
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
 }
 
-dialog label input, dialog label select {
-  width: auto;
-  margin-bottom: 0
+dialog label > .dd {
+  flex: 0 1 180px;
 }
 
-dialog .row {
+/* long content scrolls here, not the whole popup */
+dialog .scroll {
+  display: flex;
+  flex-direction: column;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: 0 6px 6px 0;
+}
+
+dialog .scroll > * {
+  flex: none;
+}
+
+#ask form {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+/* question and input on one line */
+.ask-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ask-line p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.ask-line input {
+  flex: 1 1 120px;
+}
+
+/* bottom buttons: same width, bottom right; Close sits left */
+.actions {
+  display: flex;
   justify-content: flex-end;
-  margin-top: 6px
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.actions button {
+  flex: 0 0 6.5rem;
+  height: var(--header-h);
+}
+
+#close {
+  margin-right: auto;
+}
+
+/* password and new user forms */
+#cf, #uf {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+#cf input, #uf input, #cf button, #uf button {
+  flex: none;
+  height: var(--header-h);
+}
+
+#cf button, #uf button {
+  align-self: flex-end;
+  width: 6.5rem;
+}
+
+/* one user per line: name, Reset, Delete */
+.user {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+}
+
+.user span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.user button {
+  flex: 0 0 5.5rem;
+  height: var(--header-h);
+  min-height: 0;
+}
+
+footer {
+  margin-top: 2vh;
+  text-align: center;
+  color: var(--soft);
+  font-size: var(--f-hint);
 }
 
 /* ===== signed out, and screen sizes ===== */
 .gate #gear, .gate #reset {
-  display: none
+  display: none;
 }
 
 .gate .col section:not(#acct) {
-  display: none
+  display: none;
 }
 
 .gate .col:last-child {
-  display: none
+  display: none;
 }
 
 .gate main {
-  max-width: 460px
+  max-width: 460px;
 }
 
 /* ===== dropdowns (made by dropdown.js) ===== */
@@ -680,7 +763,6 @@ label input {
 }
 
 .counter .cols {
-  /* margin-bottom: 0; */
   gap: 3vh;
 }
 
@@ -704,14 +786,9 @@ label .row .dd {
 #me .dd-panel {
   left: 0;
   right: auto;
+  max-width: min(420px, 85vw);
 }
 
-dialog .dd-panel {
-  position: static;
-  margin-top: 8px;
-  width: 100%;
-  max-width: none;
-}
 /* ===== smaller screens ===== */
 @media (max-width: 860px) {
   #burger {
@@ -723,7 +800,7 @@ dialog .dd-panel {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    width: min(320px, calc(100vw - 4vh));
+    width: min(380px, calc(100vw - 4vh));
     flex-direction: column;
     gap: 12px;
     padding: 12px;

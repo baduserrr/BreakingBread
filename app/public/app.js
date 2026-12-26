@@ -26,7 +26,7 @@ $("gear").onclick = () => { $("dmsg").textContent = ""; $("set").showModal() };
 $("close").onclick = () => $("set").close();
 $("set").onclick = e => { if (e.target === $("set")) $("set").close() };
 const today = () => new Date().toLocaleDateString("sv-SE");
-function option(g) { const o = el("option", g.label); o.value = g.id; o.dataset.date = g.label.slice(0, 10); return o }
+function option(g) { const o = el("option", g.name + " · " + g.date); o.value = g.id; o.dataset.date = g.date; return o }
 
 function calc(b) {
   const raw = {}; s.people.forEach(p => raw[p.id] = 0);
@@ -165,7 +165,7 @@ function local() {
 async function api(path, method = "GET", body) {
   const r = await fetch("api/" + path, { method, signal: AbortSignal.timeout(8000), headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) });
   const json = (r.headers.get("content-type") || "").includes("json") ? await r.json() : null;
-  return { ok: r.ok, status: r.status, json };
+  return { ok: r.ok, json };
 }
 async function start() {
   let id = location.hash.startsWith("#g-") ? location.hash.slice(1) : "", me = null;
@@ -180,7 +180,7 @@ async function start() {
     // a link to someone else's bill just opens your own
     if (!list.some(g => g.id === id)) id = list[0]?.id || "";
     if (id) { const r = await api("groups/" + id); if (!r.ok) throw 0; s = r.json.data }
-    else { id = newId(); list.unshift({ id, label: today() + " · New bill" }) }
+    else { id = newId(); list.unshift({ id, name: "New bill", date: today() }) }
     gid = id;
     $("mine").replaceChildren(...list.map(option));
     $("mine").value = id;
@@ -196,11 +196,11 @@ async function users() {
 }
 function userRow(n) {
   const row = el("div", null, "row user");
-  const reset = btn("Reset password", async () => {
-    const pw = await ask("New password for " + n + " (10+ characters)", "Save", "", "password"); if (pw === null) return;
+  const reset = btn("Reset", async () => {
+    const pw = await ask("Password for " + n + " (10+)", "Save", "", "password"); if (pw === null) return;
     const r = await api("users", "POST", { username: n, password: pw });
     $("dmsg").textContent = r.ok ? "Password reset for " + n + "." : r.json?.error || "Couldn’t reset it."
-  });
+  }, "", "Reset password for " + n);
   const del = btn("Delete", async () => {
     if (!await ask("Delete " + n + " and all their bills?", "Delete")) return; const r = await api("users/" + n, "DELETE");
     $("dmsg").textContent = r.ok ? n + " and their bills were deleted." : r.json?.error || "Couldn’t delete."; users()
@@ -209,7 +209,7 @@ function userRow(n) {
 }
 $("uf").onsubmit = async e => {
   e.preventDefault(); const n = $("un").value.trim().toLowerCase();
-  if (names.includes(n)) { $("dmsg").textContent = n + " already exists. Use Reset password next to the name."; return }
+  if (names.includes(n)) { $("dmsg").textContent = n + " already exists. Use Reset next to the name."; return }
   const r = await api("users", "POST", { username: n, password: $("up").value });
   $("dmsg").textContent = r.ok ? "Added " + n + "." : r.json?.error || "Couldn’t save."; if (r.ok) { e.target.reset(); users() }
 };
@@ -218,9 +218,9 @@ $("cf").onsubmit = async e => {
   if (r.ok) return location.reload(); $("dmsg").textContent = r.json?.error || "Couldn’t change it."
 };
 $("rn").onclick = async () => {
-  const v = await ask("Name this bill", "Save", s.title || ""); if (v === null) return;
+  const v = await ask("Bill name", "Save", s.title || ""); if (v === null) return;
   s.title = v.trim().slice(0, 40); const o = $("mine").selectedOptions[0];
-  if (o) o.textContent = o.dataset.date + " · " + (s.title || s.bills.map(b => b.name).join(", ").slice(0, 40)); update()
+  if (o) o.textContent = (s.title || s.bills.map(b => b.name).join(", ").slice(0, 40)) + " · " + o.dataset.date; update()
 };
 $("lf").onsubmit = async e => {
   e.preventDefault();
@@ -258,7 +258,7 @@ $("payer").onchange = e => { bill().payer = Number(e.target.value); update() };
 $("cur").onchange = e => { stopEdit(); const old = 10 ** dec(); s.cur = e.target.value; const now = 10 ** dec(); s.bills.forEach(b => { b.items.forEach(i => i.price = Math.round(i.price / old * now));["svc", "tax", "disc", "fee", "flat", "paid"].forEach(k => { if (isMoney(b, k)) b[k] = Math.round((b[k] || 0) / old * now) }) }); render() };
 $("m1").onclick = () => { s.mode = "min"; update() };
 $("m2").onclick = () => { s.mode = "pair"; update() };
-$("reset").onclick = async () => { if (!remote && !await ask("Start a new bill? This clears the current one.", "Start new")) return; clearTimeout(timer); s = blank(); if (remote) { gid = newId(); history.pushState(null, "", "#" + gid); $("mine").prepend(option({ id: gid, label: today() + " · New bill" })); $("mine").value = gid } render(); $("pn").focus() };
+$("reset").onclick = async () => { if (!remote && !await ask("Start a new bill? This clears the current one.", "Start new")) return; clearTimeout(timer); s = blank(); if (remote) { gid = newId(); history.pushState(null, "", "#" + gid); $("mine").prepend(option({ id: gid, name: "New bill", date: today() })); $("mine").value = gid } render(); $("pn").focus() };
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText(summary); $("msg").textContent = "Summary copied." } catch (e) { $("msg").textContent = summary } };
 addEventListener("hashchange", () => location.reload());
 addEventListener("popstate", () => location.reload());

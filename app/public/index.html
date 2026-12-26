@@ -142,6 +142,7 @@
         <option>JPY</option>
       </select></label>
     <div id="userbar" class="line" hidden><span id="who"></span></div>
+    <div class="scroll">
     <details id="pwbox" hidden>
       <summary>Change my password</summary>
       <form id="cf">
@@ -160,14 +161,21 @@
       <div id="ulist"></div>
     </details>
     <p id="dmsg"></p>
-    <button type="button" id="close">Close</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="close">Close</button>
+    </div>
   </dialog>
   <dialog id="ask">
     <form method="dialog">
-      <p id="aq"></p><input id="ai">
-      <div class="row">
+      <div class="ask-line">
+        <p id="aq"></p>
+        <input id="ai">
+      </div>
+      <div class="actions">
         <button type="button" id="ano">Cancel</button>
-        <button class="go" id="ayes" value="yes">OK</button></div>
+        <button class="go" id="ayes" value="yes">OK</button>
+      </div>
     </form>
   </dialog>
   <script src="dropdown.js"></script>

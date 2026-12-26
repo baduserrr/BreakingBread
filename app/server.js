@@ -223,10 +223,14 @@ const owner = async (id) => (await db.execute("SELECT owner, data FROM bill_grou
 app.get("/api/groups", mustLogin, async (req, res) => {
   const [rows] = await db.execute(
     "SELECT id, data, updated_at FROM bill_groups WHERE owner = ? ORDER BY updated_at DESC LIMIT 100", [req.user]);
-  res.json(rows.map((r) => ({
-    id: r.id,
-    label: new Date(r.updated_at * 1000).toLocaleDateString("sv-SE") + " · " + (parse(r.data).title || parse(r.data).bills.map((b) => b.name).join(", ").slice(0, 40)),
-  })));
+  res.json(rows.map((r) => {
+    const d = parse(r.data);
+    return {
+      id: r.id,
+      name: d.title || d.bills.map((b) => b.name).join(", ").slice(0, 40),
+      date: new Date(r.updated_at * 1000).toLocaleDateString("sv-SE"),
+    };
+  }));
 });
 
 // only the owner can see or change a bill, the admin included

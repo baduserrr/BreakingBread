@@ -2,7 +2,7 @@
 .env
 *.env
 !example.env
-db/
+data/
 app/node_modules/
 *.sql
 !app/schema.sql
